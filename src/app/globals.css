@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  color-scheme: light;
+  --color-navy: #111317;
+  --color-blue: #315B7D;
+  --color-teal: #319A9A;
+  --color-mist: #F5F8FA;
+  --color-ink: #192B3A;
+  --color-muted: #687887;
+  --color-line: #E3EAF0;
+  /* Admin design tokens — success / warning / danger / info + neutrals (grey 50-900) */
+  --color-success: #15803D;
+  --color-success-light: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-light: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-light: #FEE2E2;
+  --color-info: #1D4ED8;
+  --color-info-light: #DBEAFE;
+  --grey-50: #F8FAFC;
+  --grey-100: #F1F5F9;
+  --grey-200: #E2E8F0;
+  --grey-300: #CBD5E1;
+  --grey-400: #94A3B8;
+  --grey-500: #64748B;
+  --grey-600: #475569;
+  --grey-700: #334155;
+  --grey-800: #1E293B;
+  --grey-900: #0F172A;
+  /* Admin surfaces — light defaults, overridden in .dark */
+  --admin-bg: #F5F8FA;
+  --admin-surface: #FFFFFF;
+  --admin-surface-2: #F8FAFC;
+  --admin-border: #E3EAF0;
+  --admin-text: #192B3A;
+  --admin-muted: #687887;
+}
+.dark {
+  color-scheme: dark;
+  --admin-bg: #0E0F12;
+  --admin-surface: #16181D;
+  --admin-surface-2: #1D2026;
+  --admin-border: #2A2E36;
+  --admin-text: #E8EEF4;
+  --admin-muted: #9AAABB;
+}
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink font-body antialiased; font-size: 16px; line-height: 1.6; }
+h1, h2, h3, h4 { @apply font-heading tracking-tight text-navy; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #319A9A; outline-offset: 2px; }
+::selection { background: #319A9A; color: #fff; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fade-in-up 0.5s ease-out both; }
+.hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.hover-lift:hover { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in-up { animation: none; }
+  .hover-lift { transition: none; }
+  .hover-lift:hover { transform: none; }
+}
+
+/* Admin-only helpers: skeleton shimmer + press micro-interaction (150-250ms). */
+@keyframes admin-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.admin-skeleton {
+  background: linear-gradient(90deg, var(--grey-100) 25%, var(--grey-200) 50%, var(--grey-100) 75%);
+  background-size: 200% 100%;
+  animation: admin-shimmer 1.4s ease-in-out infinite;
+}
+.dark .admin-skeleton {
+  background: linear-gradient(90deg, #1D2026 25%, #2A2E36 50%, #1D2026 75%);
+  background-size: 200% 100%;
+}
+.admin-press { transition: transform 150ms ease, box-shadow 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.admin-press:active { transform: scale(0.98); }
+
+/* ---- Homepage (Vyora brand experience) tokens + motion ---- */
+:root {
+  --home-cream: #FBF7F0;
+  --home-midnight: #111317;
+  --home-coral: #D7551D;
+  --home-coral-dark: #B8430F;
+  --home-coral-ink: #8F3408;
+}
+@keyframes home-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes home-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes home-hero-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes home-kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.home-hero-in { animation: home-hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.home-hero-in-1 { animation-delay: 0.05s; }
+.home-hero-in-2 { animation-delay: 0.15s; }
+.home-hero-in-3 { animation-delay: 0.25s; }
+.home-hero-in-4 { animation-delay: 0.35s; }
+.home-float { animation: home-float 6s ease-in-out infinite; }
+.home-float-slow { animation: home-float 8s ease-in-out infinite; }
+.home-marquee-track { animation: home-marquee 32s linear infinite; }
+.home-marquee:hover .home-marquee-track { animation-play-state: paused; }
+.home-kenburns { animation: home-kenburns 6s ease-out both; }
+.home-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.home-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.home-grain { position: relative; isolation: isolate; }
+.home-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* NOTE: :not(.absolute) is essential — without it this rule (same specificity
+   as Tailwind's .absolute, but later in the file) overrode the hero blobs'
+   position:absolute with position:relative, so the two 288px + 320px blobs
+   rendered in flow and pushed the hero grid ~608px down, leaving a huge
+   blank cream gap above the headline. Never drop the :not() guard. */
+.home-grain > *:not(.absolute) { position: relative; z-index: 1; }
+.home-arch { border-radius: 999px 999px 28px 28px; }
+.home-no-scrollbar::-webkit-scrollbar { display: none; }
+.home-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-in, .home-float, .home-float-slow, .home-marquee-track, .home-kenburns { animation: none; }
+  .home-reveal { opacity: 1; transform: none; transition: none; }
+}
